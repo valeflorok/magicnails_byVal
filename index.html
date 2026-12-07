@@ -1,0 +1,100 @@
+<!doctype html> <!-- Indica que el documento es HTML5 -->
+<html lang="es"> <!-- Abre el documento y declara que el idioma es español -->
+  <head> <!-- Abre la cabecera: datos que no se ven en pantalla -->
+    <meta charset="UTF-8" /> <!-- Codificación de texto, para que se vean tildes y la ñ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Hace que la página se adapte al ancho del celular -->
+    <meta name="theme-color" content="#2e1a47" /> <!-- Color de la barra del navegador en el celular (violeta oscuro) -->
+    <title>Magic Nails by Val</title> <!-- Título que aparece en la pestaña -->
+    <link rel="manifest" href="manifest.json" /> <!-- Enlaza el manifest, el archivo que permite instalar la PWA -->
+    <link rel="icon" href="img/icon-192.png" /> <!-- Ícono de la pestaña del navegador -->
+    <link rel="apple-touch-icon" href="img/icon-192.png" /> <!-- Ícono para cuando se agrega a la pantalla de inicio en iPhone -->
+    <link rel="stylesheet" href="css/estilos.css" /> <!-- Enlaza el archivo de estilos propio -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" /> <!-- Carga los íconos de Font Awesome desde internet -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" /> <!-- Carga las tipografías de Google Fonts -->
+  </head> <!-- Cierra la cabecera -->
+
+  <body> <!-- Abre el cuerpo: todo lo que se ve en pantalla -->
+    <header> <!-- Barra superior fija -->
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"> <!-- Botón del menú sándwich; aria-* ayudan a lectores de pantalla -->
+        <i class="fa-solid fa-bars"></i> <!-- Ícono de las tres rayitas -->
+      </button> <!-- Cierra el botón del menú -->
+      <a class="marca" href="#inicio"> <!-- Enlace del logo que lleva al inicio -->
+        <img src="img/logo.png" alt="Magic Nails by Val" /> <!-- Imagen del logo, con texto alternativo -->
+      </a> <!-- Cierra el enlace del logo -->
+      <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema"> <!-- Botón para cambiar entre modo claro y oscuro -->
+        <i class="fa-solid fa-moon"></i> <!-- Ícono de la luna -->
+      </button> <!-- Cierra el botón del tema -->
+    </header> <!-- Cierra la barra superior -->
+
+    <nav> <!-- Menú de navegación que se desliza desde la izquierda -->
+      <ul> <!-- Lista sin orden con las opciones del menú -->
+        <li><a href="#inicio"><i class="fa-solid fa-house"></i> Inicio</a></li> <!-- Opción que lleva a la sección Inicio -->
+        <li><a href="#servicios"><i class="fa-solid fa-hand-sparkles"></i> Servicios</a></li> <!-- Opción que lleva a Servicios -->
+        <li><a href="#reservar"><i class="fa-regular fa-calendar-check"></i> Reservar turno</a></li> <!-- Opción que lleva al formulario de reserva -->
+        <li><a href="#turnos"><i class="fa-regular fa-clock"></i> Mis turnos</a></li> <!-- Opción que lleva a la lista de turnos -->
+        <li><a href="#contacto"><i class="fa-solid fa-location-dot"></i> Contacto</a></li> <!-- Opción que lleva a Contacto -->
+      </ul> <!-- Cierra la lista -->
+    </nav> <!-- Cierra el menú -->
+
+    <main> <!-- Contenido principal de la página -->
+      <section id="inicio" class="hero"> <!-- Sección de portada (hero) -->
+        <img class="hero-logo" src="img/logo.png" alt="Magic Nails by Val" /> <!-- Logo grande de la portada -->
+        <h1>Uñas que hablan por vos</h1> <!-- Título principal -->
+        <p>Semipermanente, soft gel, esculpidas y decoración. Reservá tu turno online en segundos.</p> <!-- Texto de presentación -->
+        <div class="botones"> <!-- Contenedor de los dos botones -->
+          <a class="boton" href="#reservar">Reservar turno</a> <!-- Botón que lleva al formulario -->
+          <a class="boton claro" href="#servicios">Ver servicios</a> <!-- Botón con estilo claro que lleva a los servicios -->
+        </div> <!-- Cierra el contenedor de botones -->
+      </section> <!-- Cierra la portada -->
+
+      <section id="servicios"> <!-- Sección de servicios -->
+        <h2>Servicios</h2> <!-- Título de la sección -->
+        <p class="sub">Elegí el que más te guste y reservá.</p> <!-- Subtítulo -->
+        <div id="lista-servicios"></div> <!-- Vacío: el JavaScript dibuja acá las tarjetas -->
+      </section> <!-- Cierra servicios -->
+
+      <section id="reservar"> <!-- Sección del formulario de reserva -->
+        <h2>Reservar turno</h2> <!-- Título de la sección -->
+        <p class="sub">Completá tus datos y listo.</p> <!-- Subtítulo -->
+        <form id="form-turno"> <!-- Formulario; el JavaScript lo usa por su id -->
+          <label>Nombre <!-- Etiqueta que agrupa el texto y su campo -->
+            <input type="text" name="nombre" required /> <!-- Campo de texto obligatorio para el nombre -->
+          </label> <!-- Cierra la etiqueta -->
+          <label>Servicio <!-- Etiqueta del servicio -->
+            <select name="servicio" id="servicio" required></select> <!-- Desplegable obligatorio; el JavaScript carga las opciones -->
+          </label> <!-- Cierra la etiqueta -->
+          <label>Fecha <!-- Etiqueta de la fecha -->
+            <input type="date" name="fecha" required /> <!-- Selector de fecha obligatorio -->
+          </label> <!-- Cierra la etiqueta -->
+          <label>Horario <!-- Etiqueta del horario -->
+            <select name="hora" id="hora" required></select> <!-- Desplegable de horarios; el JavaScript lo completa -->
+          </label> <!-- Cierra la etiqueta -->
+          <button class="boton" type="submit">Confirmar turno</button> <!-- Botón que envía el formulario (acá se activa la vibración) -->
+        </form> <!-- Cierra el formulario -->
+      </section> <!-- Cierra la sección de reserva -->
+
+      <section id="turnos"> <!-- Sección de turnos guardados -->
+        <h2>Mis turnos</h2> <!-- Título de la sección -->
+        <div id="lista-turnos"></div> <!-- Vacío: el JavaScript dibuja acá los turnos -->
+      </section> <!-- Cierra la sección de turnos -->
+
+      <section id="contacto"> <!-- Sección de contacto -->
+        <div class="contacto"> <!-- Caja oscura con los datos -->
+          <h2>Magic Nails by Val</h2> <!-- Nombre del negocio -->
+          <p><i class="fa-regular fa-clock"></i> Lunes a sábado, de 10 a 18 hs</p> <!-- Horario de atención -->
+          <p><i class="fa-solid fa-location-dot"></i> Home Studio · Castañares 432</p> <!-- Dirección -->
+          <div class="botones"> <!-- Contenedor de los botones de contacto -->
+            <a class="boton" href="https://wa.me/5493876517420" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a> <!-- Abre el chat de WhatsApp en una pestaña nueva -->
+            <a class="boton claro" href="https://instagram.com/magicnailsbyval_" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a> <!-- Abre el Instagram del salón en una pestaña nueva -->
+          </div> <!-- Cierra el contenedor de botones -->
+        </div> <!-- Cierra la caja de contacto -->
+      </section> <!-- Cierra la sección de contacto -->
+    </main> <!-- Cierra el contenido principal -->
+
+    <a class="fab" href="#reservar"><i class="fa-regular fa-calendar-plus"></i> Reservar</a> <!-- Botón flotante que siempre lleva al formulario -->
+
+    <footer>© 2026 Florencia Valeria Rojas</footer> <!-- Pie de página con el nombre de la autora -->
+
+    <script src="js/script.js"></script> <!-- Carga el JavaScript al final, cuando el HTML ya existe -->
+  </body> <!-- Cierra el cuerpo -->
+</html> <!-- Cierra el documento -->
