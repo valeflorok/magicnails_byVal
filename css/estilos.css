@@ -1,0 +1,218 @@
+/* ===== VARIABLES ===== */
+:root { /* Variables de color que se pueden usar en todo el archivo */
+  --violeta-900: #2e1a47; /* Violeta muy oscuro (títulos y textos fuertes) */
+  --violeta-700: #6b3fa0; /* Violeta medio (precios) */
+  --violeta-500: #9b6bc4; /* Violeta claro (fondo de las fotos de respaldo) */
+  --violeta-100: #f3ebff; /* Violeta muy suave (fondos de botones chicos) */
+  --rosa: #e58bb8; /* Rosa de acento para botones */
+  --ciruela: #2e1a47; /* Color de la caja de contacto */
+  --blanco: #ffffff; /* Fondo de tarjetas, header y menú */
+  --fondo: #faf6fd; /* Fondo general de la página */
+  --texto: #2a2235; /* Color del texto normal */
+  --texto-suave: #6b5e7d; /* Texto secundario, más gris */
+  --borde: #e8dff3; /* Color de los bordes finitos */
+  --sombra: rgba(66, 39, 101, 0.14); /* Color de las sombras, semitransparente */
+} /* Fin de las variables */
+
+/* ===== MODO OSCURO: solo cambian las variables ===== */
+body.modo-oscuro { /* Se aplica cuando el body tiene la clase modo-oscuro */
+  --violeta-900: #e3ceff; /* Ahora es un violeta clarito para que se lea sobre fondo oscuro */
+  --violeta-700: #c9a2ff; /* Violeta medio más claro */
+  --violeta-100: #2a2040; /* Fondo suave pero oscuro */
+  --rosa: #f2a6c8; /* Rosa más claro */
+  --ciruela: #211a33; /* Caja de contacto más oscura */
+  --blanco: #1a1528; /* Las tarjetas pasan a ser oscuras */
+  --fondo: #130f1c; /* Fondo general oscuro */
+  --texto: #f1ecf7; /* Texto claro */
+  --texto-suave: #bcaecf; /* Texto secundario claro */
+  --borde: #2d2440; /* Bordes oscuros */
+  --sombra: rgba(0, 0, 0, 0.45); /* Sombras negras más marcadas */
+  color-scheme: dark; /* Avisa al navegador que use controles oscuros (fecha, desplegables) */
+} /* Fin del modo oscuro */
+
+/* ===== BASE ===== */
+html { scroll-behavior: smooth; scroll-padding-top: 70px; } /* Desplazamiento suave y espacio arriba para que el header no tape las secciones */
+
+body { /* Estilos del cuerpo de la página */
+  margin: 0; /* Quita el margen por defecto */
+  padding-top: 60px; /* Deja lugar para el header fijo */
+  font-family: 'Poppins', Arial, sans-serif; /* Tipografía principal, con Arial de respaldo */
+  background: var(--fondo); /* Usa el color de fondo de las variables */
+  color: var(--texto); /* Usa el color de texto de las variables */
+  transition: background 0.3s, color 0.3s; /* Cambio suave al pasar a modo oscuro */
+} /* Fin del body */
+
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; } /* Los títulos usan una tipografía con serifa */
+a { color: inherit; text-decoration: none; } /* Los enlaces heredan el color y no se subrayan */
+
+/* ===== HEADER Y MENÚ SÁNDWICH ===== */
+header { /* Barra superior */
+  position: fixed; /* Queda fija aunque se haga scroll */
+  top: 0; left: 0; /* Pegada arriba a la izquierda */
+  width: 100%; height: 60px; /* Ocupa todo el ancho y mide 60px de alto */
+  padding: 0 12px; /* Espacio a los costados */
+  box-sizing: border-box; /* El padding se cuenta dentro del ancho */
+  display: flex; /* Ordena los elementos en fila */
+  align-items: center; /* Los centra verticalmente */
+  justify-content: space-between; /* Menú a la izquierda, logo al medio, tema a la derecha */
+  background: var(--blanco); /* Color de fondo de la barra */
+  border-bottom: 1px solid var(--borde); /* Línea fina abajo */
+  z-index: 10; /* Se muestra por encima de casi todo */
+} /* Fin del header */
+
+.marca img { display: block; height: 34px; } /* Logo de 34px de alto, sin espacios extra */
+body.modo-oscuro .marca img { filter: brightness(0) invert(1); } /* En modo oscuro el logo se vuelve blanco */
+
+.menu-toggle, .theme-toggle { /* Botones del menú y del tema */
+  width: 44px; height: 44px; /* Tamaño cómodo para tocar con el dedo */
+  background: transparent; /* Sin fondo */
+  border: 0; /* Sin borde */
+  font-size: 1.35rem; /* Tamaño del ícono */
+  color: var(--violeta-900); /* Color del ícono */
+  cursor: pointer; /* Cursor de mano */
+} /* Fin de los botones */
+
+nav { /* Menú lateral */
+  position: fixed; /* Fijo en pantalla */
+  top: 60px; left: -100%; /* Debajo del header y escondido fuera de la pantalla */
+  width: 78%; max-width: 300px; /* Ancho del menú con un tope */
+  height: calc(100% - 60px); /* Alto de la pantalla menos el header */
+  background: var(--blanco); /* Color de fondo */
+  box-shadow: 6px 0 20px var(--sombra); /* Sombra a la derecha */
+  transition: left 0.3s ease; /* Animación al deslizarse */
+  z-index: 9; /* Queda debajo del header pero sobre el contenido */
+} /* Fin del nav */
+nav.activo { left: 0; } /* Al tener la clase activo, el menú entra a la pantalla */
+
+nav ul { list-style: none; margin: 0; padding: 12px; } /* Lista sin viñetas, con espacio interno */
+nav a { /* Cada opción del menú */
+  display: flex; /* Ícono y texto en fila */
+  align-items: center; /* Alineados verticalmente */
+  gap: 14px; /* Separación entre ícono y texto */
+  padding: 14px 16px; /* Espacio interno para tocar fácil */
+  border-radius: 12px; /* Esquinas redondeadas */
+  font-weight: 500; /* Letra semi-gruesa */
+  color: var(--violeta-900); /* Color del texto */
+} /* Fin de nav a */
+nav a i { width: 20px; text-align: center; color: var(--rosa); } /* Íconos del menú en rosa y con ancho fijo */
+nav a:hover { background: var(--violeta-100); } /* Fondo suave al pasar el mouse */
+
+/* ===== SECCIONES ===== */
+section { max-width: 700px; margin: 0 auto; padding: 34px 18px 10px; } /* Cada sección se centra y tiene ancho máximo */
+h2 { font-size: 1.8rem; margin: 0 0 4px; color: var(--violeta-900); } /* Estilo de los títulos de sección */
+.sub { margin: 0 0 20px; color: var(--texto-suave); font-size: 0.92rem; } /* Subtítulos más chicos y suaves */
+
+/* ===== BOTONES ===== */
+.boton { /* Botón principal rosa */
+  display: inline-flex; /* Permite centrar ícono y texto */
+  align-items: center; /* Centra verticalmente */
+  justify-content: center; /* Centra horizontalmente */
+  gap: 8px; /* Separación entre ícono y texto */
+  padding: 14px 24px; /* Espacio interno */
+  background: var(--rosa); /* Fondo rosa */
+  color: #2e1a47; /* Texto violeta oscuro */
+  border: 0; /* Sin borde */
+  border-radius: 28px; /* Forma de píldora */
+  font: inherit; /* Usa la misma tipografía del resto */
+  font-weight: 600; /* Letra gruesa */
+  cursor: pointer; /* Cursor de mano */
+} /* Fin de .boton */
+.boton.claro { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.8); } /* Variante con solo borde blanco */
+.botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; } /* Grupo de botones centrado que baja de línea si no entra */
+
+/* ===== HERO ===== */
+.hero { /* Portada */
+  max-width: none; /* Ocupa todo el ancho, sin el tope de las secciones */
+  min-height: 72vh; /* Alto mínimo: 72% de la pantalla */
+  box-sizing: border-box; /* El padding cuenta dentro del tamaño */
+  display: flex; /* Organiza el contenido con flex */
+  flex-direction: column; /* Uno debajo del otro */
+  align-items: center; /* Centrado horizontal */
+  justify-content: center; /* Centrado vertical */
+  text-align: center; /* Texto centrado */
+  padding: 40px 24px 50px; /* Espacio interno */
+  color: #fff; /* Texto blanco */
+  border-radius: 0 0 36px 36px; /* Esquinas redondeadas solo abajo */
+  background: /* Fondo formado por tres capas */
+    radial-gradient(circle at 15% 10%, rgba(212, 178, 255, 0.55), transparent 45%), /* Brillo violeta claro arriba a la izquierda */
+    radial-gradient(circle at 90% 90%, rgba(229, 139, 184, 0.35), transparent 45%), /* Brillo rosa abajo a la derecha */
+    linear-gradient(160deg, #8a55c9 0%, #6b3fa0 45%, #2e1a47 100%); /* Degradado base de violeta claro a oscuro */
+} /* Fin del hero */
+.hero-logo { width: min(280px, 80%); margin-bottom: 20px; filter: brightness(0) invert(1); } /* Logo de hasta 280px, siempre blanco */
+.hero h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 12px; } /* Título de la portada */
+.hero p { max-width: 320px; margin: 0 0 26px; color: rgba(255, 255, 255, 0.85); line-height: 1.6; } /* Texto de la portada, angosto y legible */
+
+/* ===== FOTO (con ícono de respaldo si falta la imagen) ===== */
+.foto { /* Contenedor de la foto de cada servicio */
+  position: relative; /* Sirve de referencia para ubicar la imagen adentro */
+  overflow: hidden; /* Recorta lo que se salga */
+  display: grid; /* Usa grid para centrar el ícono */
+  place-items: center; /* Centra el ícono */
+  background: linear-gradient(135deg, var(--violeta-500), var(--rosa)); /* Degradado visible si no carga la foto */
+} /* Fin de .foto */
+.foto i { font-size: 2rem; color: rgba(255, 255, 255, 0.85); } /* Ícono de respaldo grande y blanco */
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* La foto tapa todo el contenedor sin deformarse */
+
+/* ===== SERVICIOS ===== */
+.servicio, form, .turno { /* Estilo común de tarjetas */
+  background: var(--blanco); /* Fondo de la tarjeta */
+  border: 1px solid var(--borde); /* Borde fino */
+  border-radius: 20px; /* Esquinas redondeadas */
+  box-shadow: 0 8px 22px var(--sombra); /* Sombra suave */
+} /* Fin del estilo común */
+
+.servicio { display: flex; gap: 14px; margin-bottom: 14px; overflow: hidden; } /* Tarjeta de servicio: foto a la izquierda y datos a la derecha */
+.servicio .foto { flex: 0 0 128px; min-height: 170px; } /* La foto mide 128px de ancho fijo */
+.servicio-info { flex: 1; display: flex; flex-direction: column; padding: 14px 14px 14px 0; } /* Datos del servicio en columna, ocupando el resto */
+.servicio h3 { margin: 0 0 4px; font-size: 1.1rem; color: var(--violeta-900); } /* Nombre del servicio */
+.servicio p { margin: 0 0 10px; font-size: 0.8rem; line-height: 1.45; color: var(--texto-suave); } /* Descripción del servicio */
+.meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; } /* Fila con precio y botón, pegada abajo */
+.precio { font-size: 1.15rem; font-weight: 600; color: var(--violeta-700); } /* Estilo del precio */
+.mini { padding: 8px 14px; border-radius: 20px; background: var(--violeta-100); color: var(--violeta-900); font-size: 0.8rem; font-weight: 600; } /* Botón chico "Reservar" de cada tarjeta */
+
+/* ===== FORMULARIO ===== */
+form { display: grid; gap: 14px; padding: 20px; } /* Campos uno debajo del otro con separación */
+label { font-weight: 500; font-size: 0.88rem; } /* Texto de cada etiqueta */
+input, select { /* Campos de texto, fecha y desplegables */
+  width: 100%; /* Ocupan todo el ancho */
+  margin-top: 6px; /* Separación con la etiqueta */
+  padding: 13px; /* Espacio interno */
+  box-sizing: border-box; /* El padding cuenta dentro del ancho */
+  font: inherit; /* Misma tipografía que el resto */
+  background: var(--fondo); /* Color de fondo del campo */
+  color: var(--texto); /* Color del texto escrito */
+  border: 1px solid var(--borde); /* Borde fino */
+  border-radius: 12px; /* Esquinas redondeadas */
+} /* Fin de input y select */
+
+/* ===== TURNOS ===== */
+.turno { display: flex; justify-content: space-between; align-items: center; padding: 16px; margin-bottom: 12px; line-height: 1.5; border-left: 5px solid var(--rosa); } /* Tarjeta de turno con datos a la izquierda, tacho a la derecha y borde rosa */
+.turno small { color: var(--texto-suave); } /* Fecha y hora en gris suave */
+.turno button { background: transparent; border: 0; font-size: 1.1rem; color: #d94b6a; cursor: pointer; padding: 10px; } /* Botón del tacho para cancelar, en rojo */
+.vacio { text-align: center; color: var(--texto-suave); } /* Mensaje cuando no hay turnos */
+
+/* ===== CONTACTO ===== */
+.contacto { padding: 28px 22px; text-align: center; color: #fff; background: var(--ciruela); border-radius: 24px; } /* Caja oscura de contacto con texto blanco */
+.contacto h2 { color: #fff; margin-bottom: 14px; } /* Título blanco dentro de la caja */
+.contacto p { margin: 6px 0; color: rgba(255, 255, 255, 0.85); } /* Líneas de datos en blanco suave */
+.contacto i { color: var(--rosa); margin-right: 6px; } /* Íconos rosas con espacio a la derecha */
+.contacto .botones { margin-top: 20px; } /* Separa los botones del texto */
+.contacto .boton i { color: inherit; margin: 0; } /* Los íconos dentro de botones toman el color del botón */
+
+/* ===== BOTÓN FLOTANTE ===== */
+.fab { /* Botón "Reservar" que flota sobre la pantalla */
+  position: fixed; /* Fijo en pantalla */
+  right: 16px; bottom: 18px; /* Esquina inferior derecha */
+  z-index: 8; /* Por encima del contenido */
+  display: flex; /* Ícono y texto en fila */
+  align-items: center; /* Alineados verticalmente */
+  gap: 8px; /* Separación entre ícono y texto */
+  padding: 14px 20px; /* Espacio interno */
+  background: var(--rosa); /* Fondo rosa */
+  color: #2e1a47; /* Texto violeta oscuro */
+  border-radius: 30px; /* Forma de píldora */
+  font-weight: 600; /* Letra gruesa */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); /* Sombra para que se vea flotando */
+} /* Fin del botón flotante */
+
+footer { text-align: center; padding: 30px 20px 90px; color: var(--texto-suave); font-size: 0.8rem; } /* Pie de página con espacio abajo para que el botón flotante no lo tape */
